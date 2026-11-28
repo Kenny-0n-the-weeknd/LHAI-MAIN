@@ -1,0 +1,12 @@
+# Secrets - never commit
+LHAI/config.php
+
+# Logs
+LHAI/logs/
+*.log
+
+# Deploy state
+LHAI/.ftp-deploy-sync-state.json
+
+# Stripe SDK (install via setup instructions)
+LHAI/stripe-php/
