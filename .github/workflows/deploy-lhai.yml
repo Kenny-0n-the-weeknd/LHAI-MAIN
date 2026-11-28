@@ -1,10 +1,11 @@
-name: Deploy LHAI to server
+name: Deploy to server
 
 on:
   push:
     branches: [main]
     paths:
       - 'LHAI/**'
+      - 'littlehavenai/**'
   workflow_dispatch:
 
 jobs:
@@ -28,3 +29,9 @@ jobs:
             --exclude 'config.example.php' \
             --exclude 'logs/' \
             LHAI/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/u323475333/domains/equalsndash.com/public_html/LHAI/"
+
+      - name: Upload new/edited littlehavenai.com files to server
+        run: |
+          rsync -avz \
+            -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.SSH_PORT }}" \
+            littlehavenai/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/u323475333/domains/littlehavenai.com/public_html/"
