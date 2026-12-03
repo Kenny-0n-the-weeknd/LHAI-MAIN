@@ -10,6 +10,8 @@ on:
 
 jobs:
   deploy:
+    # TEMPORARILY DISABLED: remove the "if: false" line below to re-enable deployment.
+    if: false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
